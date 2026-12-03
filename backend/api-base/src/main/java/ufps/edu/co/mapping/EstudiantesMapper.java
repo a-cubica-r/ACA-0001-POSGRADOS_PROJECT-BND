@@ -18,10 +18,8 @@ import ufps.edu.co.rest.dto.EstudiantesDTO;
 public interface EstudiantesMapper extends EntityMapper<EstudiantesEntity, EstudiantesDTO> {
 
     @Override
-    // ModelMapper lo descartaba por ambiguedad (programaId vs programa.id); se conserva igual
-    @Mapping(target = "programaId", ignore = true)
-    // ModelMapper lo descartaba por ambiguedad (usuarioId vs usuario.id); se conserva igual
-    @Mapping(target = "usuarioId", ignore = true)
+    @Mapping(target = "programaId", source = "programaId")
+    @Mapping(target = "usuarioId", source = "usuarioId")
     EstudiantesDTO toDto(EstudiantesEntity entity);
 
     @Override

@@ -15,12 +15,12 @@ import ufps.edu.co.rest.dto.DocumentosrequisitoprogramaDTO;
 public interface DocumentosrequisitoprogramaMapper extends EntityMapper<DocumentosrequisitoprogramaEntity, DocumentosrequisitoprogramaDTO> {
 
     @Override
-    @Mapping(target = "id_programa", ignore = true)
+    @Mapping(target = "id_programa", source = "idPrograma")
     DocumentosrequisitoprogramaDTO toDto(DocumentosrequisitoprogramaEntity entity);
 
     @Override
     @Mapping(target = "documentosrequisitoprogramacohorteList", ignore = true)
-    @Mapping(target = "idPrograma", ignore = true)
+    @Mapping(target = "idPrograma", source = "id_programa")
     @Mapping(target = "programa", ignore = true)
     DocumentosrequisitoprogramaEntity toEntity(DocumentosrequisitoprogramaDTO dto);
 }
